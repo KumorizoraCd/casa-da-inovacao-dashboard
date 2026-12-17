@@ -34,3 +34,33 @@ body {
 .toast-in {
   animation: toast-in 0.3s ease-out;
 }
+
+/* Linha nova sobe de baixo até a base da tabela e destaca por um instante */
+@keyframes linha-sobe {
+  from {
+    opacity: 0;
+    transform: translateY(160px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes linha-destaque {
+  from {
+    background-color: rgb(246 184 28 / 0.45);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.linha-nova {
+  animation:
+    linha-sobe 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    linha-destaque 2.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .linha-nova {
+    animation: linha-destaque 2.4s ease-out;
+  }
+}
