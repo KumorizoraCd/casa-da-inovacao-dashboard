@@ -41,6 +41,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // /api/registros usa token próprio (Bearer), não sessão de navegador.
   matcher: [
-    "/((?!api/registros|_next/static|_next/image|favicon.ico|logo.png).*)",
+    "/((?!api/registros|api/mcp|_next/static|_next/image|favicon.ico|logo.png).*)",
   ],
 };

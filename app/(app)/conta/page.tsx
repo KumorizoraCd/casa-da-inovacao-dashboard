@@ -69,7 +69,16 @@ Só "nome_documento" é obrigatório.`;
       </div>
 
       <div className="rounded-xl bg-white p-6 shadow-sm">
-        <h2 className="mb-3 font-semibold">2. Instrução para a IA</h2>
+        <h2 className="mb-1 font-semibold">2. Conectar na IA (recomendado)</h2>
+        <p className="mb-4 text-sm text-slate-600">
+          Na sua IA, adicione um <strong>conector personalizado (MCP)</strong>{" "}
+          e cole o <strong>link do conector</strong> gerado acima, sem login
+          extra. A IA passa a ter a ferramenta{" "}
+          <code>registrar_envio_drive</code> e registra sozinha sempre que
+          enviar algo ao Drive. Trate o link como uma senha: quem o tiver
+          registra em seu nome. Se vazar, revogue o token.
+        </p>
+        <h2 className="mb-3 font-semibold">Método manual (alternativo)</h2>
         <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-4 text-sm">
           {instrucao}
         </pre>

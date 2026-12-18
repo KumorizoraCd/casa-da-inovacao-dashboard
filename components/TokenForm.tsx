@@ -28,7 +28,16 @@ export default function TokenForm() {
       {estado.token && (
         <div className="rounded-lg border border-cdi-yellow bg-cdi-yellow/15 p-4">
           <p className="mb-2 text-sm font-semibold">
-            Copie agora. Por segurança, ele não será mostrado de novo.
+            Copie agora. Por segurança, não será mostrado de novo.
+          </p>
+          <p className="mb-1 text-xs font-semibold uppercase text-cdi-blue-dark">
+            Link do conector (cole na sua IA)
+          </p>
+          <code className="mb-3 block break-all rounded bg-white p-2 text-sm">
+            {`${window.location.origin}/api/mcp/${estado.token}`}
+          </code>
+          <p className="mb-1 text-xs font-semibold uppercase text-slate-500">
+            Token (só para o método manual)
           </p>
           <code className="block break-all rounded bg-white p-2 text-sm">
             {estado.token}
