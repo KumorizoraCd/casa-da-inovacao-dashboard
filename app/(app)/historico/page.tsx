@@ -15,8 +15,8 @@ export default async function Historico() {
     <section>
       <h1 className="text-2xl font-semibold text-cdi-blue-dark">Histórico</h1>
       <p className="mb-6 text-sm text-slate-500">
-        Todo envio ao Drive registrado pelas IAs. Os novos sobem de baixo em
-        tempo real, e o mais recente fica sempre na base.
+        Envios ao Drive de toda a equipe, registrados pelas IAs. Os novos
+        sobem de baixo em tempo real, e o mais recente fica sempre na base.
       </p>
       {error && (
         <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">

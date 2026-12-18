@@ -8,10 +8,15 @@ export default async function Relatorios({
 }) {
   const { q } = await searchParams;
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
+  // O Histórico mostra o envio de todos; aqui só os da própria pessoa.
   let query = supabase
     .from("registros")
     .select("id, nome_documento, data_envio, demandado_por, link_drive, profiles(nome)")
+    .eq("user_id", user?.id ?? "")
     .order("data_envio", { ascending: false })
     .limit(200);
   if (q?.trim()) {
