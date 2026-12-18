@@ -15,6 +15,7 @@ export default async function Conta() {
   const host = h.get("x-forwarded-host") ?? h.get("host");
   const proto = h.get("x-forwarded-proto") ?? "https";
   const url = `${proto}://${host}/api/registros`;
+  const mcpUrl = `${proto}://${host}/api/mcp`;
 
   const instrucao = `Sempre que você enviar um documento ao Google Drive, registre o envio no painel da Casa da Inovação fazendo uma requisição HTTP POST:
 
@@ -69,16 +70,28 @@ Só "nome_documento" é obrigatório.`;
       </div>
 
       <div className="rounded-xl bg-white p-6 shadow-sm">
-        <h2 className="mb-1 font-semibold">2. Conectar na IA (recomendado)</h2>
-        <p className="mb-4 text-sm text-slate-600">
+        <h2 className="mb-1 font-semibold">2. Conectar na IA com login (recomendado)</h2>
+        <p className="mb-2 text-sm text-slate-600">
           Na sua IA, adicione um <strong>conector personalizado (MCP)</strong>{" "}
-          e cole o <strong>link do conector</strong> gerado acima, sem login
-          extra. A IA passa a ter a ferramenta{" "}
-          <code>registrar_envio_drive</code> e registra sozinha sempre que
-          enviar algo ao Drive. Trate o link como uma senha: quem o tiver
-          registra em seu nome. Se vazar, revogue o token.
+          usando este endereço. Vai abrir uma janela deste site: entre com seu
+          e-mail e senha e clique em <strong>Autorizar</strong>. Pronto, sem
+          copiar token nenhum.
         </p>
-        <h2 className="mb-3 font-semibold">Método manual (alternativo)</h2>
+        <code className="mb-3 block break-all rounded bg-slate-50 p-3 text-sm">
+          {mcpUrl}
+        </code>
+        <p className="mb-6 text-sm text-slate-600">
+          A IA passa a ter a ferramenta <code>registrar_envio_drive</code> e
+          registra sozinha ao enviar algo ao Drive. Cada conector autorizado
+          aparece na lista acima como &ldquo;Conector: ...&rdquo; e pode ser
+          revogado.
+        </p>
+        <h2 className="mb-1 font-semibold">Alternativas (sem login)</h2>
+        <p className="mb-3 text-sm text-slate-600">
+          Ao gerar um token acima, você também recebe um link de conector com o
+          token dentro dele (trate como senha) e pode usar a chamada HTTP
+          manual abaixo.
+        </p>
         <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg bg-slate-50 p-4 text-sm">
           {instrucao}
         </pre>

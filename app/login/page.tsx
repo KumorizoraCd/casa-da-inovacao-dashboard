@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { destinoSeguro } from "@/lib/seguro";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -25,7 +26,9 @@ export default function LoginPage() {
       setCarregando(false);
       return;
     }
-    router.replace("/relatorios");
+    // Volta para onde a pessoa estava indo (ex.: autorizar a IA), só dentro do próprio site.
+    const destino = destinoSeguro(new URLSearchParams(window.location.search).get("next"));
+    router.replace(destino);
     router.refresh();
   }
 

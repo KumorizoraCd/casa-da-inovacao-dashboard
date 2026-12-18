@@ -66,9 +66,12 @@ function validar(body: unknown): Validacao {
   } as const;
 }
 
+// somenteManual: usado pelo link com token no caminho da URL; tokens do login único (OAuth)
+// só valem no cabeçalho Authorization, para não vazarem em logs de URL.
 export async function registrarComToken(
   token: string,
   body: unknown,
+  somenteManual = false,
 ): Promise<ResultadoRegistro> {
   if (!token) return { ok: false, status: 401, erro: "Token ausente" };
 
@@ -79,13 +82,15 @@ export async function registrarComToken(
   const hash = createHash("sha256").update(token).digest("hex");
   const { data: t, error: erroToken } = await admin
     .from("api_tokens")
-    .select("id, user_id")
+    .select("id, user_id, origem")
     .eq("token_hash", hash)
     .maybeSingle();
   if (erroToken) {
     return { ok: false, status: 503, erro: "Serviço indisponível, tente de novo" };
   }
-  if (!t) return { ok: false, status: 401, erro: "Token inválido ou revogado" };
+  if (!t || (somenteManual && t.origem !== "manual")) {
+    return { ok: false, status: 401, erro: "Token inválido ou revogado" };
+  }
 
   // Limite simples contra abuso: no máximo 60 registros por minuto por pessoa.
   const desde = new Date(Date.now() - 60_000).toISOString();
@@ -117,14 +122,18 @@ export async function registrarComToken(
 }
 
 // Só confere se o token existe (usado pelo servidor MCP antes de responder).
-export async function tokenValido(token: string): Promise<boolean | "indisponivel"> {
+export async function tokenValido(
+  token: string,
+  somenteManual = false,
+): Promise<boolean | "indisponivel"> {
   if (!token) return false;
   const hash = createHash("sha256").update(token).digest("hex");
   const { data, error } = await createAdminClient()
     .from("api_tokens")
-    .select("id")
+    .select("id, origem")
     .eq("token_hash", hash)
     .maybeSingle();
   if (error) return "indisponivel";
-  return !!data;
+  if (!data) return false;
+  return !somenteManual || data.origem === "manual";
 }

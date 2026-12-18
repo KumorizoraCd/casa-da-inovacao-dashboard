@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { destinoSeguro } from "@/lib/seguro";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -33,14 +34,20 @@ export async function proxy(request: NextRequest) {
   };
 
   const path = request.nextUrl.pathname;
-  if (!user && !path.startsWith("/login")) return redirecionar("/login");
-  if (user && path === "/login") return redirecionar("/relatorios");
+  if (!user && !path.startsWith("/login")) {
+    // Guarda o destino para voltar depois do login (ex.: /oauth/authorize?...).
+    const volta = path === "/" ? "" : `?next=${encodeURIComponent(path + request.nextUrl.search)}`;
+    return redirecionar(`/login${volta}`);
+  }
+  if (user && path === "/login") {
+    return redirecionar(destinoSeguro(request.nextUrl.searchParams.get("next")));
+  }
   return response;
 }
 
 export const config = {
   // /api/registros usa token próprio (Bearer), não sessão de navegador.
   matcher: [
-    "/((?!api/registros|api/mcp|_next/static|_next/image|favicon.ico|logo.png).*)",
+    "/((?!api/registros|api/mcp|api/oauth|\\.well-known|_next/static|_next/image|favicon.ico|logo.png).*)",
   ],
 };
